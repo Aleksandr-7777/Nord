@@ -1,0 +1,383 @@
+html {
+    box-sizing: border-box;
+}
+
+*,*::after,*::before {
+    box-sizing: inherit;
+    padding: 0;
+    margin: 0;
+}
+
+
+
+body {
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+body, 
+html {
+    height: 100%;
+}
+
+.wrapper {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background-color: transparent;
+    position: absolute;
+    z-index: 6;
+    left: 0;
+    right: 0;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+.conteiner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header__inner {
+    padding-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.logo__img {
+width: 300px;
+height: 57px ;
+}
+
+.menu__list {
+    display: flex;
+    gap: 35px;
+    padding-right: 30px;
+}
+
+.menu__list-link {
+    color: white;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.menu__list-link:hover {
+    color: burlywood;
+}
+
+.main {
+    flex-grow: 1;
+}
+
+.top {
+color: white;
+text-align: center;
+position: absolute;
+z-index: 5;
+left: 0;
+right: 0;
+}
+
+.title {
+    padding-top: 105px;
+    padding-bottom: 40px;
+    font-size: 96px;
+    font-weight: 700;
+}
+
+.top__link {
+    background-color: #151515;
+    padding: 23px;
+    max-width: 430px;
+    width: 100%;
+    display: inline-block;
+    text-transform: uppercase;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.swiper:after {
+content: '';
+background: rgba(21, 21, 21, 0.6);
+z-index: 5;
+left: 0;
+right: 0;
+bottom: 0;
+top: 0;
+position: absolute;
+}
+
+.swiper-slide {
+    min-height: 100vh;
+    width: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: bottom;
+   
+}
+
+
+
+.swiper-pagination-bullet {
+    width: 120px !important;
+    min-height: 3px !important;
+    border-radius: 0% !important;
+    background-color: #151515 !important;
+    opacity: 1 !important;
+
+
+}
+
+.swiper-pagination-bullet-active { 
+    min-width: 120px !important;
+    min-height: 3px !important;
+    background-color: white !important;
+    z-index: 6;
+}
+
+
+.swiper-horizontal>.swiper-pagination-bullets .swiper-pagination-bullet, .swiper-pagination-horizontal.swiper-pagination-bullets .swiper-pagination-bullet {
+        margin: 0 var(--swiper-pagination-bullet-horizontal-gap, 15px) !important;
+}
+
+.counter__title{
+    text-align: center;
+    padding-top: 30px;;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: #0066FF;
+    text-transform: uppercase;
+    margin-bottom: 50px;
+}
+
+.counter__list {
+    padding: 50px 0 70px;
+    counter-reset: myCounter;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-content: center;
+    flex-wrap: wrap;
+}
+
+.counter__list-item {
+    list-style-type: none;
+    position: relative;
+    width: 400px;
+    padding-left: 200px;
+    display: flex;
+    align-items: center;
+    box-sizing: content-box;
+    font-size: 24px;
+}
+
+.counter__list-item:hover {
+    color: #e4c82798;
+}
+
+.counter__list-item + .counter__list-item {
+    padding-top: 100px;
+}
+
+
+.counter__list-item::before {
+    content: counter(myCounter);
+    counter-increment: myCounter;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    width: 100px;
+    background-color: #0066FF;
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    font-weight: 400;
+    font-size: 36px;
+}
+
+
+.pipe {
+   margin: 50px 0 50px;
+   font-size: 24px;
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 36px;
+}
+
+h2, h3 {
+    font-size: 24px;
+    font-weight: 400;
+    
+}
+
+
+
+#Button, #Button_voltage_drop, #Button_short_circuit, #Button_SOUE {
+    font-size: 24px;
+    background-color: #0066FF;
+    color: #151515;
+    padding: 5px 20px;
+    border-radius: 10px;
+}
+
+#fitting, #pipe_diameter {
+    font-size: 24px;
+    color: #151515;
+    padding: 5px 20px;
+    border-radius: 10px;
+}
+
+.noCheckesVariable {
+color: red;
+}
+
+.createElementNoVariable {
+ color: red; 
+ font-size: 24px; 
+}
+
+#Button:hover, #Button_voltage_drop:hover {
+    color: #e4c82798;
+}
+
+.voltage__drop {
+margin: 0 0 50px 0;
+}
+
+.voltage__drop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    padding-right: 30px;
+
+}
+
+.voltage_drop-item  {
+font-size: 24px;
+font-weight: 400;
+}
+
+
+#material, #voltage_select, #input_1_length, #input_2_power,  #input_3_cos_f, #select_section, #boller_sound, #SOUE_max_sound {
+    font-size: 24px;
+    color: #151515;
+    padding: 5px 20px;
+    border-radius: 10px;
+}
+
+#result_voltage_drop,  #result_short_circuit_current, #result_SOUE{
+    font-size: 24px;
+    color: #151515;
+    padding: 5px 20px;
+    border-radius: 10px;
+}
+
+
+.line_characteristics-list{
+padding-top: 15px;
+}
+
+.short_circuit_main-item{
+padding-bottom: 20px;
+max-width: 400px;
+}
+
+.line_characteristics-item {
+padding-left: 15px;
+padding-bottom: 20px;
+max-width: 250px;
+}
+
+.SOUE_item {
+padding-bottom: 20px;
+font-size: 24px;
+font-weight: 400;
+}
+
+
+.number_of_lines-list {
+    counter-reset: myCounter_short_circuit;
+}
+
+
+.number_of_lines-item {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.number_of_lines-item:before {
+    content: counter(myCounter_short_circuit);
+    counter-increment: myCounter_short_circuit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    background-color: #0066FF;
+    border-radius: 30px;
+    box-sizing: content-box;
+    margin-right: 20px;
+}
+
+
+
+.lines {
+    padding: 0 0 0 30px;
+}
+
+.line_blocks {
+    display: flex;
+    gap: 10px;
+}
+
+#first_line, #second_line, #third_line {
+    border: #0066FF 2px solid;
+    max-width: 300px;
+    border-radius: 30px;
+    margin-bottom: 50px;
+    display: block;
+}
+
+
+
+
+
+.footer {
+ padding: 32px 0 50px;  
+ background-color: black;
+ color: white; 
+}
+
+.footer__gost {
+display: flex;
+justify-content: center;
+}
+
+.footer__gost-text {
+    max-width: 600px;
+    text-align: center;
+}
+
+
+
+
+

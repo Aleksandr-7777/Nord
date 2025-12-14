@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" style="margin: 0; padding: 0;">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расчёты для ООО "Северная Компания"</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css" id="theme">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+</head>
+
+<body>
+    
+
+<div class="wrapper">
+
+    <header class="header">
+       
+        <div class="conteiner">
+            <div class="header__inner">
+                <a href="#" class="logo">
+                    <img src="Images/logo_1.svg" alt="" class="logo__img">
+                </a>
+
+                <nav class="menu">
+                    <ul class="menu__list">
+                        <li class="menu__list-item"><a href="https://www.nordcompany.ru/o-kompanii/" class="menu__list-link">КОМПАНИЯ</a></li>
+                        <li class="menu__list-item"><a href="https://www.nordcompany.ru/produkciya/" class="menu__list-link">ПРОДУКЦИЯ</a></li>
+                        <li class="menu__list-item"><a href="https://www.nordcompany.ru/uslugi/" class="menu__list-link">УСЛУГИ</a></li>
+                        <li class="menu__list-item"><a href="https://www.nordcompany.ru/proekty/" class="menu__list-link">ПРОЕКТЫ</a></li>
+                        <li class="menu__list-item"><a href="https://www.nordcompany.ru/kontakty/" class="menu__list-link">КОНТАКТЫ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+       
+    </header>
+
+
+
+
+<hr class="main">
+    <section class="top">
+        <div class="conteiner">
+            <h1 class="title">
+                Расчёт параметров
+            </h1>
+            <a class="top__link" href="#start">
+                Начать
+            </a>
+        </div>
+    </section>     
+    <div class="slider">
+        <div class="swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide" style="background-image: url(Images/slide_4.jpg);"></div>
+      <div class="swiper-slide" style="background-image: url(Images/slide_2.jpg);"></div>
+      <div class="swiper-slide" style="background-image: url(Images/slide_3.jpg);"></div>
+      <div class="swiper-slide" style="background-image: url(Images/slide_1.jpg);"></div>
+    </div>
+    <div class="swiper-pagination"></div>
+  </div>
+    </div>
+
+    <section class="counter">
+        <div class="conteiner">
+            <div class="counter__title">
+                <h1 id="start">Что будем считать?</h1>
+            </div>
+            <div class="changeTheme">
+            <span>Включить тёмную тему?</span>
+            <input type="checkbox" class="changeThemeCheckbox">
+            </div>
+            <ol class="counter__list">
+                <li class="counter__list-item"> <a href="#length_sleeve_find">Длина гильзы в трубопроводе</a></li>
+                <li class="counter__list-item"> <a href="#voltage_drop_find">Падение напряжения</a></li>
+                <li class="counter__list-item"> <a href="#short_circuit_find">Ток короткого замкания</a></li>
+                <li class="counter__list-item"> <a href="#SOUE_find">Радиус нормативного действия оповещателей СОУЭ</a></li>
+            </ol>
+            <hr>
+        </div>
+        
+    </section>
+
+    
+    <!--Приведём расчёт длины гильзы в трубе-->
+   <div class="pipe">
+    <section class="conteiner">
+        
+
+
+        <h1 id="length_sleeve_find">Расчет длины гильзы в трубопроводе</h1>
+            <br>
+            <br>
+         <form name="fitting">
+            <span>Укажите тип гильзы:</span>
+            <br>
+            <br>
+            <input type="radio" name="fitting" id="straight">
+            <label for="fitting"> Прямая </label>
+            
+            <input type="radio" name="fitting" id="oblique">
+            <label for="fitting"> Косая (45 градусов) </label> 
+            <span id="noTypeSleeve" class="noCheckesVariable"></span>
+            <br>
+            <br>
+            
+
+
+
+
+        </form>
+        <h2>Укажите диаметр трубы, мм:</h2>
+        <input type="text" id="pipe_diameter" class="noVariable" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')">
+        <br>
+        <br>
+        <h3>Укажите высоту бобышки, мм:</h3>
+        <input type="text" id="fitting" class="noVariable" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')">
+        <br>
+        <br>
+        <input type="button" value="Расчитать" id="Button">
+        <br>
+        <br>
+        <span id="result"></span>
+        <hr>
+        </section>
+
+   </div>
+
+
+
+
+
+   
+   <!--Приведём расчёт потери напряжени-->
+   
+   <div class="voltage__drop">
+    <div class="conteiner">
+        
+        <h1 id="voltage_drop_find">Расчет падения напряжения</h1>
+            <br>
+            <br>
+        <ul class="voltage__drop-list">
+            <li class="voltage_drop-item"><p>Выберете материал</p></li>
+            <li class="voltage_drop-item">
+            <select id="material">
+                <option>Медь</option>
+                <option>Алюминий</option>
+            </select>
+            </li>
+            <li class="voltage_drop-item"><p>Выберете сечение, мм2</p></li>
+            <li class="voltage_drop-item">
+                <select id="select_section">
+                <option class="select_section" value="0"> 1,5 </option>
+                <option class="select_section" value="1"> 2,5 </option>
+                <option class="select_section" value="2"> 4 </option>
+                <option class="select_section" value="3"> 6 </option>
+                <option class="select_section" value="4"> 10 </option>
+                <option class="select_section" value="5"> 16 </option>
+                <option class="select_section" value="6"> 25 </option>
+                <option class="select_section" value="7"> 35 </option>
+                <option class="select_section" value="8"> 50 </option>
+                <option class="select_section" value="9"> 70 </option>
+                <option class="select_section" value="10"> 95 </option>
+                <option class="select_section" value="11"> 120 </option> 
+                <option class="select_section" value="12"> 150 </option>   
+                <option class="select_section" value="13"> 185 </option>
+                <option class="select_section" value="14"> 240 </option>
+                </select>
+            </li>
+            <li class="voltage_drop-item"><p>Выберете напряжение, В</p></li>
+            <li class="voltage_drop-item">
+                <select id="voltage_select">
+                <option> 220 </option>
+                <option> 380 </option>
+                </select>
+            </li>
+        </ul>
+        <br>
+        <br>
+        <h3>Укажите длину трассы, м</h3>
+        <input  id="input_1_length" type="text" placeholder="Укажите значение" class="noVariable_voltage_drop" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')"/>
+        <br>
+        <br>
+        <h3>Укажите мощность, Вт</h3>
+        <input id="input_2_power" type="text" placeholder="Укажите значение" class="noVariable_voltage_drop" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')"/>
+        <br>
+        <br>
+        <h3>Укажите cos f</h3></li>
+        <input  id="input_3_cos_f" type="text" placeholder="Укажите значение" class="noVariable_voltage_drop" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')"/></li>
+        <br>
+        <br>
+        <input type="button" value="Расчитать" id="Button_voltage_drop" /></li>
+        <br>
+        <br>
+        <span id="result_voltage_drop"></span>
+        <hr>
+    </div>
+   </div>
+
+   <!--Приведём расчёт короткого замыкания-->
+   <div class="short_circuit">
+    <section class="conteiner">
+        <h1 id="short_circuit_find">
+            Расчёт тока короткого замыкания
+        </h1>
+        <br>
+        <br>
+        <ul class="short_circuit_main-list">
+
+        <li class="short_circuit_main-item"><p>Укажите обмотку трансформатора и его мощность</p></li>
+        
+        <li class="short_circuit_main-item">
+        <select id="transformer_winding_select">
+                <option class="transformer_winding_select" value="0">25 YY</option>
+                <option class="transformer_winding_select" value="1">40 YY</option>
+                <option class="transformer_winding_select" value="2">63 YY</option>
+                <option class="transformer_winding_select" value="3">100 YY</option>
+                <option class="transformer_winding_select" value="4">160 YY</option>
+                <option class="transformer_winding_select" value="5">250 YY</option>
+                <option class="transformer_winding_select" value="6">400 YY</option>
+                <option class="transformer_winding_select" value="7">630 YY</option>
+                <option class="transformer_winding_select" value="8">1000 YY</option>
+                <option class="transformer_winding_select" value="9">1600 YY</option>
+                <option class="transformer_winding_select" value="10">25 YΔ</option>
+                <option class="transformer_winding_select" value="11">40 YΔ</option>
+                <option class="transformer_winding_select" value="12">63 YΔ</option>
+                <option class="transformer_winding_select" value="13">100 YΔ</option>
+                <option class="transformer_winding_select" value="14">160 YΔ</option>
+                <option class="transformer_winding_select" value="15">250 YΔ</option>
+                <option class="transformer_winding_select" value="16">400 YΔ</option>
+                <option class="transformer_winding_select" value="17">630 YΔ</option>
+                <option class="transformer_winding_select" value="18">1000 YΔ</option>
+                <option class="transformer_winding_select" value="19">1600 YΔ</option>
+                <option class="transformer_winding_select" value="20">2500 YΔ</option>
+        </select>
+        </li>
+        <li class="short_circuit_main-item"><p>Укажите значение переходного сопротивления контактов коммутационных аппаратов, Ом</p></li>
+        <li class="short_circuit_main-item"><input type="" value="0" id="input_3_contact_resistance" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')"></li>
+
+        <li class="short_circuit_main-item">
+        <div class="number_of_lines"> <p>Укажите количество линий</p>
+            <br>
+            <ul class="number_of_lines-list">
+                <ol class="number_of_lines-item"><input id="radio_line_one" type="radio" name="lines"></ol>
+                <ol class="number_of_lines-item"><input  id="radio_line_two" type="radio" name="lines"></ol>
+                <ol class="number_of_lines-item"><input id="radio_line_three" type="radio" name="lines"></ol>
+                
+            </ul>
+        </div>
+        </li>
+
+        
+        </ul>
+
+        
+        <!--Далее создаются 3 блоков линий питания с указанием их характеристик и параметров-->
+            <div class="line_blocks">
+
+            <!--Первый блок--> 
+            <div id="first_line">
+            <ul class="line_characteristics-list">
+
+                <li class="line_characteristics-item"><p>Укажите материал</p></li>
+                <li class="line_characteristics-item">
+                <select id="material_line_one">
+                <option>Медь</option>
+                <option>Алюминий</option>
+                </select>
+                </li>
+
+                <li class="line_characteristics-item"><p>Укажите длину линии, м</p></li>
+                <li class="line_characteristics-item"><input id="input_1_length_line_one" type="text" placeholder="Укажите значение"/></li>
+                
+                <li class="line_characteristics-item"><p>Укажите сечение кабеля, мм2</p></li>
+                <li class="line_characteristics-item">
+                <select id="select_section_line_one">
+                <option class="select_section_line_one" value="0"> 1,5 </option>
+                <option class="select_section_line_one" value="1"> 2,5 </option>
+                <option class="select_section_line_one" value="2"> 4 </option>
+                <option class="select_section_line_one" value="3"> 6 </option>
+                <option class="select_section_line_one" value="4"> 10 </option>
+                <option class="select_section_line_one" value="5"> 16 </option>
+                <option class="select_section_line_one" value="6"> 25 </option>
+                <option class="select_section_line_one" value="7"> 35 </option>
+                <option class="select_section_line_one" value="8"> 50 </option>
+                <option class="select_section_line_one" value="9"> 70 </option>
+                <option class="select_section_line_one" value="10"> 95 </option>
+                <option class="select_section_line_one" value="11"> 120 </option> 
+                <option class="select_section_line_one" value="12"> 150 </option>   
+                <option class="select_section_line_one" value="13"> 185 </option>
+                <option class="select_section_line_one" value="14"> 240 </option>
+                </select>
+                </li>
+                <li class="line_characteristics-item"><p>Укажите количество параллельных кабелей в линии, шт</p></li>
+                <li class="line_characteristics-item">
+                <select id="par_line_one">
+                <option class="par_line_one">1</option>
+                <option class="par_line_one">2</option>
+                <option class="par_line_one">3</option>
+                
+                </select></li>
+                
+            </ul>
+            </div>
+            
+            <!--Второй блок--> 
+            <div id="second_line">
+            <ul class="line_characteristics-list">
+
+                <li class="line_characteristics-item"><p>Укажите материал</p></li>
+                <li class="line_characteristics-item">
+                <select id="material_line_two">
+                <option>Медь</option>
+                <option>Алюминий</option>
+                </select>
+                </li>
+
+                <li class="line_characteristics-item"><p>Укажите длину линии, м</p></li>
+                <li class="line_characteristics-item"><input id="input_1_length_line_two" type="text" placeholder="Укажите значение"/></li>
+                
+                <li class="line_characteristics-item"><p>Укажите сечение кабеля, мм2</p></li>
+                <li class="line_characteristics-item">
+                <select id="select_section_line_two">
+                <option class="select_section_line_two" value="0"> 1,5 </option>
+                <option class="select_section_line_two" value="1"> 2,5 </option>
+                <option class="select_section_line_two" value="2"> 4 </option>
+                <option class="select_section_line_two" value="3"> 6 </option>
+                <option class="select_section_line_two" value="4"> 10 </option>
+                <option class="select_section_line_two" value="5"> 16 </option>
+                <option class="select_section_line_two" value="6"> 25 </option>
+                <option class="select_section_line_two" value="7"> 35 </option>
+                <option class="select_section_line_two" value="8"> 50 </option>
+                <option class="select_section_line_two" value="9"> 70 </option>
+                <option class="select_section_line_two" value="10"> 95 </option>
+                <option class="select_section_line_two" value="11"> 120 </option> 
+                <option class="select_section_line_two" value="12"> 150 </option>   
+                <option class="select_section_line_two" value="13"> 185 </option>
+                <option class="select_section_line_two" value="14"> 240 </option>
+                </select>
+                </li>
+                <li class="line_characteristics-item"><p>Укажите количество параллельных кабелей в линии, шт</p></li>
+                <li class="line_characteristics-item">
+                <select id="par_line_two">
+                <option class="par_line_two">1</option>
+                <option class="par_line_two">2</option>
+                <option class="par_line_two">3</option>
+                
+                </select></li>
+            
+                
+            </ul>
+            </div>
+
+            <!--Третий блок--> 
+            <div id="third_line">
+            <ul class="line_characteristics-list">
+
+                <li class="line_characteristics-item"><p>Укажите материал</p></li>
+                <li class="line_characteristics-item">
+                <select id="material_line_three">
+                <option>Медь</option>
+                <option>Алюминий</option>
+                </select>
+                </li>
+
+                <li class="line_characteristics-item"><p>Укажите длину линии, м</p></li>
+                <li class="line_characteristics-item"><input id="input_1_length_line_three" type="text" placeholder="Укажите значение"/></li>
+                
+                <li class="line_characteristics-item"><p>Укажите сечение кабеля, мм2</p></li>
+                <li class="line_characteristics-item">
+                <select id="select_section_line_three">
+                <option class="select_section_line_three" value="0"> 1,5 </option>
+                <option class="select_section_line_three" value="1"> 2,5 </option>
+                <option class="select_section_line_three" value="2"> 4 </option>
+                <option class="select_section_line_three" value="3"> 6 </option>
+                <option class="select_section_line_three" value="4"> 10 </option>
+                <option class="select_section_line_three" value="5"> 16 </option>
+                <option class="select_section_line_three" value="6"> 25 </option>
+                <option class="select_section_line_three" value="7"> 35 </option>
+                <option class="select_section_line_three" value="8"> 50 </option>
+                <option class="select_section_line_three" value="9"> 70 </option>
+                <option class="select_section_line_three" value="10"> 95 </option>
+                <option class="select_section_line_three" value="11"> 120 </option> 
+                <option class="select_section_line_three" value="12"> 150 </option>   
+                <option class="select_section_line_three" value="13"> 185 </option>
+                <option class="select_section_line_three" value="14"> 240 </option>
+                </select>
+                </li>
+                <li class="line_characteristics-item"><p>Укажите количество параллельных кабелей в линии, шт</p></li>
+                <li class="line_characteristics-item">
+                <select id="par_line_three">
+                <option class="par_line_three">1</option>
+                <option class="par_line_three">2</option>
+                <option class="par_line_three">3</option>
+                
+                </select></li>
+               
+                
+            </ul>
+            </div>
+
+            </div>
+
+            <input type="button" value="Расчитать" id="Button_short_circuit" />
+            <br>
+            <br>
+        <span id="result_short_circuit_current"></span>
+            <br>
+            <br>
+            <hr>
+    </section>
+    </div>
+
+
+
+    <div class="SOUE">
+        <section class="conteiner">
+            <br>
+            <br>
+            <h1 class="SOUE_title" id="SOUE_find">Расчет радиуса нормативной работы оповещателей СОУЭ</h1>
+            <br>
+            <br>
+                <h3>Укажите шумовое давление в котельной L0, дБ</h3>
+                <input type="text"  id="boller_sound" class="noVariable_SOUE" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')">
+            <br>
+            <br>
+                <h3>Укажите максимальное шумовое давление оповещателя Lw, дБ</h3>
+                <input type="text"  id="SOUE_max_sound" class="noVariable_SOUE" oninput="this.value = this.value.replace(/[^,0-9.]/g, '')">
+            <br>
+            <br>
+            <input type="button" value="Расчитать" id="Button_SOUE" />
+            <br>
+            <br>
+        <span id="result_SOUE"></span>
+            <br>
+            <br>
+        </section>
+    </div>
+</main>
+
+
+
+<footer class="footer">
+    
+   <div class="footer__gost">
+    <p class="footer__gost-text">Все расчёты выполнены в соответствии с ГОСТами и справочными материалами</p>
+   </div>
+</footer>
+
+   
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script content="javascript" src="JS/main.js"></script>
+
+</body>
+</html>
+
+    
+    
